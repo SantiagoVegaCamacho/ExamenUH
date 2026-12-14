@@ -1,0 +1,33 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Sitio.Master.cs" Inherits="Banco.Presentacion.Sitio" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plataforma de exámenes</title>
+    <link rel="stylesheet" href="~/css/sitio.css" runat="server" />
+    <asp:ContentPlaceHolder ID="cphHead" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="barra">
+            <span class="marca">Plataforma de exámenes</span>
+            <asp:Panel ID="pnlUsuario" runat="server" CssClass="usuario" Visible="false">
+                <asp:Label ID="lblUsuario" runat="server"></asp:Label>
+                <asp:LinkButton ID="lnkSalir" runat="server" CausesValidation="false" OnClick="lnkSalir_Click">Cerrar sesión</asp:LinkButton>
+            </asp:Panel>
+        </header>
+        <nav class="menu">
+            <asp:PlaceHolder ID="phMenu" runat="server"></asp:PlaceHolder>
+        </nav>
+        <main class="contenedor">
+            <asp:Label ID="lblMensaje" runat="server" CssClass="aviso" Visible="false"></asp:Label>
+            <asp:ContentPlaceHolder ID="cphContenido" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+    </form>
+</body>
+</html>
